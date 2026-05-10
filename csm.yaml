@@ -1,0 +1,97 @@
+entities:
+  departments:
+    table: departments
+    dimensions:
+    - dept_name
+    measures:
+    - dept_id
+    relationships: {}
+    col_meta:
+      dept_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+      dept_name:
+        concept: person_name
+        aggregatable: false
+        sql_type: varchar(100)
+  employees:
+    table: employees
+    dimensions:
+    - emp_name
+    measures:
+    - emp_id
+    - dept_id
+    relationships:
+      departments:
+        column: dept_id
+        referenced_column: dept_id
+    col_meta:
+      emp_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+      emp_name:
+        concept: person_name
+        aggregatable: false
+        sql_type: varchar(100)
+      dept_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+  projects:
+    table: projects
+    dimensions:
+    - project_name
+    measures:
+    - project_id
+    - dept_id
+    relationships:
+      departments:
+        column: dept_id
+        referenced_column: dept_id
+    col_meta:
+      project_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+      project_name:
+        concept: person_name
+        aggregatable: false
+        sql_type: varchar(100)
+      dept_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+  tasks:
+    table: tasks
+    dimensions:
+    - task_name
+    measures:
+    - task_id
+    - emp_id
+    - project_id
+    relationships:
+      employees:
+        column: emp_id
+        referenced_column: emp_id
+      projects:
+        column: project_id
+        referenced_column: project_id
+    col_meta:
+      task_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+      task_name:
+        concept: person_name
+        aggregatable: false
+        sql_type: varchar(100)
+      emp_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
+      project_id:
+        concept: primary_key
+        aggregatable: false
+        sql_type: int
